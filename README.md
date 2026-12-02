@@ -39,9 +39,9 @@ campagne reste négative, et elle ne cible que 17 foyers.
 
 | Campagne | Foyers ciblés | Effet par foyer et par jour | Intervalle à 95 % | Ventes supplémentaires |
 |---|---|---|---|---|
-| 13 (TypeA) | 1 060 | +1,28 € (+17 %) | 0,76 → 1,80 € | 65 200 € |
-| 18 (TypeA) | 1 114 | +0,90 € (+12 %) | 0,31 → 1,50 € | 56 300 € |
-| 8 (TypeA)  | 1 060 | +0,76 € (+10 %) | 0,24 → 1,29 € | 39 600 € |
+| 13 (TypeA) | 1 077 | +1,28 € (+17 %) | 0,76 → 1,80 € | 65 200 € |
+| 18 (TypeA) | 1 133 | +0,90 € (+12 %) | 0,31 → 1,50 € | 56 300 € |
+| 8 (TypeA)  | 1 076 | +0,76 € (+10 %) | 0,24 → 1,29 € | 39 600 € |
 
 Sur les 25 campagnes mesurables, **14 ont un effet démontré** (intervalle de confiance
 qui exclut zéro), pour environ 270 000 € de ventes supplémentaires.
@@ -54,7 +54,7 @@ Deux enseignements au-delà du chiffre :
   typique d'environ 1 € par jour, il faut de l'ordre de 600 foyers ciblés pour le
   démontrer, quand beaucoup de campagnes en ciblent 100 à 200.
 
-![Page Campagnes](docs/images/campagnes.png)
+![Page Campagnes](docs/images/Campagnes.png)
 
 ### 2. Quels segments clients ont le plus de valeur, lesquels décrochent ?
 
@@ -77,12 +77,26 @@ clients actifs viennent tous les 2 à 4 jours, qui portent 14 % du chiffre d'aff
 
 ### 3. Évolution du panier moyen et de la fréquence par profil de foyer
 
-Les données sont prêtes (`fct_transactions`, `dim_households`, `dim_date`) ; l'analyse
-est restituée dans le tableau de bord Power BI. Une précaution, documentée dans le modèle :
-seuls 801 foyers sur 2 500 ont un profil démographique, et ce sont les plus actifs. Toute
-analyse par âge ou par revenu ne porte que sur eux.
+**La fréquence est stable, le panier progresse légèrement.** Un foyer vient environ
+6,4 fois par mois sur toute la période, et son panier moyen passe d'environ 28 € à
+30 € (+8 %). La croissance vient donc de ce que les clients achètent à chaque visite,
+pas de visites plus fréquentes.
 
-![Page Panier et fréquence](docs/images/Panier_et_fréquence.png)
+La période est limitée à mai 2020 – septembre 2021 : les premiers mois reflètent
+l'entrée progressive des foyers dans le panel, et le dernier mois est incomplet. Le
+creux de février tient au mois de 28 jours, pas au comportement des clients.
+
+**Le panier dépend fortement du profil** : il culmine chez les 25-44 ans (≈ 34 €
+contre ≈ 26 € aux deux extrémités) et double entre les revenus inférieurs à 35K et
+ceux au-dessus de 150K, où les effectifs sont toutefois faibles.
+
+Une précaution : seuls 801 foyers sur 2 500 ont un profil démographique, et ils ne
+sont pas représentatifs. Les foyers sans profil ont un panier d'environ 26 €, sous
+la plupart des tranches profilées. Les écarts par âge ou par revenu décrivent ces
+801 foyers, pas toute la clientèle.
+
+![Page Panier et fréquence](docs/images/Panier_et_frequence.png)
+
 ---
 
 ## Architecture
@@ -178,16 +192,25 @@ paire de clés, limité au rôle `TRANSFORMER`. Aucun secret n'est dans le dép�
 
 - **Chevauchement des campagnes** : 77 % des foyers ciblés reçoivent d'autres campagnes en
   même temps ; les ventes supplémentaires sont une estimation haute.
-- **Stratification sur la période « avant » elle-même** : une version plus rigoureuse
-  stratifierait sur une période antérieure ou sur le segment RFM.
+- **Régression vers la moyenne : une hypothèse, pas un fait vérifié.** La règle de ciblage
+  du magasin est inconnue. L'effet négatif en comparaison directe est cohérent avec un
+  ciblage sur la dépense récente, mais la stratification porte sur cette même période
+  « avant ». Pour vérifier, il faudrait comparer la dépense des ciblés juste avant la
+  campagne à leur propre historique plus ancien, puis stratifier sur cette période antérieure.
 - **Dates anonymisées** : le calendrier est fictif (jour 1 = 1er janvier 2020) ; ni jour de
   la semaine ni saisonnalité ne peuvent en être déduits.
-- **Déploiement sans planification** : la prod est reconstruite à chaque merge ou à la
-  demande ; en production réelle, une exécution planifiée suivrait chaque ingestion.
+- **Projet figé à la fin de l'essai Snowflake** : le compte est fermé, la CI et le
+  déploiement sont désactivés, et le tableau de bord Power BI est en mode Import (instantané
+  des données). En production réelle, une exécution planifiée suivrait chaque ingestion.
+- **Ordre des segments RFM défini dans Power BI** : il aurait dû vivre dans un seed dbt
+  (`rfm_segments.csv`) pour être partagé par tous les outils, mais le compte Snowflake était
+  déjà fermé.
 - **Snapshot démarré en semaine 94** : les changements de catégorie antérieurs ne sont pas
   récupérables, comme pour tout snapshot mis en place sur une source existante.
 
 ## Lancer le projet
+
+> Le compte Snowflake du projet est fermé : ces étapes supposent le vôtre.
 
 Prérequis : un compte Snowflake, Python 3.12, le jeu de données
 [dunnhumby — The Complete Journey](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey)
