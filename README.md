@@ -39,9 +39,9 @@ campagne reste négative, et elle ne cible que 17 foyers.
 
 | Campagne | Foyers ciblés | Effet par foyer et par jour | Intervalle à 95 % | Ventes supplémentaires |
 |---|---|---|---|---|
-| 13 (TypeA) | 1 060 | +1,28 € (+17 %) | 0,76 → 1,80 € | 65 200 € |
-| 18 (TypeA) | 1 114 | +0,90 € (+12 %) | 0,31 → 1,50 € | 56 300 € |
-| 8 (TypeA)  | 1 060 | +0,76 € (+10 %) | 0,24 → 1,29 € | 39 600 € |
+| 13 (TypeA) | 1 077 | +1,28 € (+17 %) | 0,76 → 1,80 € | 65 200 € |
+| 18 (TypeA) | 1 133 | +0,90 € (+12 %) | 0,31 → 1,50 € | 56 300 € |
+| 8 (TypeA)  | 1 076 | +0,76 € (+10 %) | 0,24 → 1,29 € | 39 600 € |
 
 Sur les 25 campagnes mesurables, **14 ont un effet démontré** (intervalle de confiance
 qui exclut zéro), pour environ 270 000 € de ventes supplémentaires.
@@ -192,16 +192,25 @@ paire de clés, limité au rôle `TRANSFORMER`. Aucun secret n'est dans le dép�
 
 - **Chevauchement des campagnes** : 77 % des foyers ciblés reçoivent d'autres campagnes en
   même temps ; les ventes supplémentaires sont une estimation haute.
-- **Stratification sur la période « avant » elle-même** : une version plus rigoureuse
-  stratifierait sur une période antérieure ou sur le segment RFM.
+- **Régression vers la moyenne : une hypothèse, pas un fait vérifié.** La règle de ciblage
+  du magasin est inconnue. L'effet négatif en comparaison directe est cohérent avec un
+  ciblage sur la dépense récente, mais la stratification porte sur cette même période
+  « avant ». Pour vérifier, il faudrait comparer la dépense des ciblés juste avant la
+  campagne à leur propre historique plus ancien, puis stratifier sur cette période antérieure.
 - **Dates anonymisées** : le calendrier est fictif (jour 1 = 1er janvier 2020) ; ni jour de
   la semaine ni saisonnalité ne peuvent en être déduits.
-- **Déploiement sans planification** : la prod est reconstruite à chaque merge ou à la
-  demande ; en production réelle, une exécution planifiée suivrait chaque ingestion.
+- **Projet figé à la fin de l'essai Snowflake** : le compte est fermé, la CI et le
+  déploiement sont désactivés, et le tableau de bord Power BI est en mode Import (instantané
+  des données). En production réelle, une exécution planifiée suivrait chaque ingestion.
+- **Ordre des segments RFM défini dans Power BI** : il aurait dû vivre dans un seed dbt
+  (`rfm_segments.csv`) pour être partagé par tous les outils, mais le compte Snowflake était
+  déjà fermé.
 - **Snapshot démarré en semaine 94** : les changements de catégorie antérieurs ne sont pas
   récupérables, comme pour tout snapshot mis en place sur une source existante.
 
 ## Lancer le projet
+
+> Le compte Snowflake du projet est fermé : ces étapes supposent le vôtre.
 
 Prérequis : un compte Snowflake, Python 3.12, le jeu de données
 [dunnhumby — The Complete Journey](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey)
