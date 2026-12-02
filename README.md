@@ -54,6 +54,8 @@ Deux enseignements au-delà du chiffre :
   typique d'environ 1 € par jour, il faut de l'ordre de 600 foyers ciblés pour le
   démontrer, quand beaucoup de campagnes en ciblent 100 à 200.
 
+![Page Campagnes](docs/images/campagnes.png)
+
 ### 2. Quels segments clients ont le plus de valeur, lesquels décrochent ?
 
 Segmentation RFM (récence, fréquence, montant) sur les achats de marchandise, carburant
@@ -71,6 +73,8 @@ Un client sur cinq fait la moitié du chiffre d'affaires. Le segment **at_risk**
 la question « qui décroche » : des foyers de valeur, absents depuis un mois quand les
 clients actifs viennent tous les 2 à 4 jours, qui portent 14 % du chiffre d'affaires.
 
+![Page RFM](docs/images/RFM.png)
+
 ### 3. Évolution du panier moyen et de la fréquence par profil de foyer
 
 Les données sont prêtes (`fct_transactions`, `dim_households`, `dim_date`) ; l'analyse
@@ -78,6 +82,7 @@ est restituée dans le tableau de bord Power BI. Une précaution, documentée da
 seuls 801 foyers sur 2 500 ont un profil démographique, et ce sont les plus actifs. Toute
 analyse par âge ou par revenu ne porte que sur eux.
 
+![Page Panier et fréquence](docs/images/Panier_et_fréquence.png)
 ---
 
 ## Architecture
