@@ -54,7 +54,7 @@ Deux enseignements au-delà du chiffre :
   typique d'environ 1 € par jour, il faut de l'ordre de 600 foyers ciblés pour le
   démontrer, quand beaucoup de campagnes en ciblent 100 à 200.
 
-![Page Campagnes](docs/images/campagnes.png)
+![Page Campagnes](docs/images/Campagnes.png)
 
 ### 2. Quels segments clients ont le plus de valeur, lesquels décrochent ?
 
@@ -77,12 +77,26 @@ clients actifs viennent tous les 2 à 4 jours, qui portent 14 % du chiffre d'aff
 
 ### 3. Évolution du panier moyen et de la fréquence par profil de foyer
 
-Les données sont prêtes (`fct_transactions`, `dim_households`, `dim_date`) ; l'analyse
-est restituée dans le tableau de bord Power BI. Une précaution, documentée dans le modèle :
-seuls 801 foyers sur 2 500 ont un profil démographique, et ce sont les plus actifs. Toute
-analyse par âge ou par revenu ne porte que sur eux.
+**La fréquence est stable, le panier progresse légèrement.** Un foyer vient environ
+6,4 fois par mois sur toute la période, et son panier moyen passe d'environ 28 € à
+30 € (+8 %). La croissance vient donc de ce que les clients achètent à chaque visite,
+pas de visites plus fréquentes.
 
-![Page Panier et fréquence](docs/images/Panier_et_fréquence.png)
+La période est limitée à mai 2020 – septembre 2021 : les premiers mois reflètent
+l'entrée progressive des foyers dans le panel, et le dernier mois est incomplet. Le
+creux de février tient au mois de 28 jours, pas au comportement des clients.
+
+**Le panier dépend fortement du profil** : il culmine chez les 25-44 ans (≈ 34 €
+contre ≈ 26 € aux deux extrémités) et double entre les revenus inférieurs à 35K et
+ceux au-dessus de 150K, où les effectifs sont toutefois faibles.
+
+Une précaution : seuls 801 foyers sur 2 500 ont un profil démographique, et ils ne
+sont pas représentatifs. Les foyers sans profil ont un panier d'environ 26 €, sous
+la plupart des tranches profilées. Les écarts par âge ou par revenu décrivent ces
+801 foyers, pas toute la clientèle.
+
+![Page Panier et fréquence](docs/images/Panier_et_frequence.png)
+
 ---
 
 ## Architecture
